@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="AirElite HVAC — Premium AC &amp; Heating Installation, Repair &amp; Maintenance. Licensed &amp; Insured. 24/7 Emergency Service. Free Estimates. 50+ Cities Served."/>
+  <meta name="keywords" content="HVAC, AC repair, air conditioning, heating, furnace, installation, emergency HVAC, maintenance"/>
+  <meta name="theme-color" content="#04080F"/>
+  <meta property="og:title" content="AirElite HVAC — Premium Climate Control Solutions"/>
+  <meta property="og:description" content="Expert HVAC installation, repair &amp; maintenance. 24/7 emergency service. Licensed &amp; insured. Free estimates."/>
+  <meta property="og:type" content="website"/>
+  <title>AirElite HVAC — Premium Climate Control Solutions</title>
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+
+  <style>
+
+/* ============================================================
+   AirElite HVAC — Complete CSS (matching current HTML)
+   ============================================================ */
+
+/* ---------- Design Tokens ---------- */
+:root {
+  --bg-deep:  #04080F;
+  --bg-dark:  #070D1A;
+  --bg-mid:   #0A1628;
+  --bg-card:  #0D1F3C;
+  --primary:  #0552F0;
+  --primary-g:rgba(5,82,240,.4);
+  --cyan:     #00E5FF;
+  --cyan-g:   rgba(0,229,255,.3);
+  --accent:   #FF6B35;
+  --accent-g: rgba(255,107,53,.4);
+  --gold:     #FFD700;
+  --white:    #FFFFFF;
+  --t80: rgba(255,255,255,.8);
+  --t60: rgba(255,255,255,.6);
+  --t40: rgba(255,255,255,.4);
+  --t20: rgba(255,255,255,.2);
+  --t10: rgba(255,255,255,.1);
+  --t06: rgba(255,255,255,.06);
+  --glass: rgba(255,255,255,.05);
+  --glass-b: rgba(255,255,255,.1);
+  --r-sm:   8px;
+  --r-md:  16px;
+  --r-lg:  24px;
+  --r-xl:  40px;
+  --r-full:9999px;
+  --tr: all .35s cubic-bezier(.4,0,.2,1);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { font-size:16px; scroll-behavior:smooth; }
+body {
+  font-family:'Inter',sans-serif;
+  background:var(--bg-deep);
+  color:var(--white);
+  overflow-x:hidden;
+  cursor:none;
+  line-height:1.6;
+}
+a { text-decoration:none; color:inherit; }
+img { max-width:100%; display:block; }
+button { cursor:none; border:none; font-family:inherit; background:none; }
+ul { list-style:none; }
+.container { max-width:1320px; margin:0 auto; padding:0 32px; }
+
+/* ---------- Cursor ---------- */
+.cursor-dot {
+  position:fixed; width:8px; height:8px;
+  background:var(--cyan); border-radius:50%;
+  pointer-events:none; z-index:99999;
+  transform:translate(-50%,-50%);
+  transition:width .15s,height .15s,background .15s;
+  mix-blend-mode:screen;
+}
+.cursor-ring {
+  position:fixed; width:34px; height:34px;
+  border:1.5px solid rgba(0,229,255,.5); border-radius:50%;
+  pointer-events:none; z-index:99998;
+  transform:translate(-50%,-50%);
+}
+.cursor-dot.expanded { width:14px; height:14px; background:var(--accent); }
+.cursor-ring.expanded { width:50px; height:50px; border-color:var(--cyan); }
+
+/* ---------- Loader ---------- */
+#loader {
+  position:fixed; inset:0; z-index:99999;
+  background:var(--bg-deep);
+  display:flex; align-items:center; justify-content:center;
+  transition:opacity .6s ease;
+}
+.loader-inner {
+  display:flex; flex-direction:column; align-items:center; gap:20px;
+}
+.loader-logo svg { width:70px; height:70px; animation:spinFade 1.5s ease-in-out infinite; }
+.loader-bar {
+  width:240px; height:2px;
+  background:rgba(255,255,255,.08); border-radius:2px; overflow:hidden;
+}
+.loader-fill {
+  height:100%; width:0%; border-radius:2px;
+  background:linear-gradient(90deg,var(--primary),var(--cyan));
+  transition:width .1s linear;
+  box-shadow:0 0 10px var(--cyan-g);
+}
+.loader-pct {
+  font-size:.75rem; font-weight:700; letter-spacing:.1em;
+  color:var(--t40); text-transform:uppercase;
+}
+
+/* ---------- Phone Float ---------- */
+.phone-float {
+  position:fixed; right:28px; bottom:90px; z-index:900;
+  width:52px; height:52px; border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--cyan));
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 20px var(--cyan-g);
+  animation:floatPulse 3s ease-in-out infinite;
+  transition:var(--tr);
+}
+.phone-float svg { width:22px; height:22px; fill:#fff; }
+.phone-float:hover { transform:scale(1.1); box-shadow:0 8px 32px var(--cyan-g); }
+
+/* ---------- Back to Top ---------- */
+.back-top {
+  position:fixed; right:28px; bottom:28px; z-index:900;
+  width:46px; height:46px; border-radius:50%;
+  background:rgba(5,82,240,.8); backdrop-filter:blur(12px);
+  border:1px solid var(--glass-b);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; pointer-events:none;
+  transition:var(--tr);
+  box-shadow:0 4px 16px var(--primary-g);
+}
+.back-top svg { width:18px; height:18px; stroke:#fff; }
+.back-top.visible { opacity:1; pointer-events:auto; }
+.back-top:hover { background:var(--primary); transform:translateY(-3px); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:12px 26px; border-radius:var(--r-md);
+  font-size:.9rem; font-weight:700; letter-spacing:.03em;
+  transition:var(--tr); position:relative; overflow:hidden;
+  white-space:nowrap;
+}
+.btn svg { width:18px; height:18px; flex-shrink:0; }
+.btn-primary {
+  background:linear-gradient(135deg,var(--primary),#0EA5E9);
+  color:#fff; box-shadow:0 4px 20px var(--primary-g);
+}
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 32px var(--primary-g); }
+.btn-outline {
+  color:#fff; border:1.5px solid var(--t20);
+  background:transparent;
+}
+.btn-outline:hover { border-color:var(--cyan); color:var(--cyan); }
+.btn-glass {
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(12px); color:#fff;
+  border:1px solid var(--glass-b);
+}
+.btn-glass:hover { background:rgba(255,255,255,.14); }
+.btn-full { width:100%; justify-content:center; }
+
+/* ---------- Utility ---------- */
+.gradient-text {
+  background:linear-gradient(135deg,var(--cyan),#60A5FA);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.glass {
+  background:var(--glass); backdrop-filter:blur(20px);
+  border:1px solid var(--glass-b); border-radius:var(--r-lg);
+}
+.reveal { opacity:0; transform:translateY(30px); transition:opacity .7s ease,transform .7s ease; }
+.revealed { opacity:1; transform:none; }
+.magnetic { transition:transform .3s cubic-bezier(.4,0,.2,1); }
+.section-tag {
+  display:inline-block; padding:5px 16px; border-radius:var(--r-full);
+  border:1px solid rgba(0,229,255,.3); color:var(--cyan);
+  font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  margin-bottom:14px;
+}
+.section-title {
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:800; line-height:1.15; letter-spacing:-.02em;
+  margin-bottom:16px;
+}
+.section-desc {
+  color:var(--t60); font-size:1.05rem; max-width:600px; line-height:1.75;
+}
+.section-header { margin-bottom:56px; }
+.section-header .section-desc { margin:0 auto; }
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  padding:20px 0; transition:var(--tr);
+}
+.navbar.scrolled {
+  background:rgba(4,8,15,.94); backdrop-filter:blur(24px);
+  padding:12px 0; border-bottom:1px solid var(--t06);
+}
+.nav-container {
+  display:flex; align-items:center; justify-content:space-between;
+  max-width:1320px; margin:0 auto; padding:0 32px; gap:24px;
+}
+.nav-logo img { height:48px; filter:drop-shadow(0 2px 12px rgba(0,229,255,.3)); }
+.nav-links {
+  display:flex; align-items:center; gap:4px; list-style:none;
+}
+.nav-link {
+  color:var(--t60); font-size:.85rem; font-weight:500;
+  padding:8px 14px; border-radius:var(--r-sm);
+  transition:var(--tr); position:relative;
+}
+.nav-link:hover { color:#fff; background:var(--t06); }
+.nav-cta {
+  background:linear-gradient(135deg,var(--primary),#0EA5E9);
+  color:#fff!important; padding:9px 20px!important;
+  border-radius:var(--r-sm); font-weight:700!important;
+  box-shadow:0 4px 16px var(--primary-g);
+}
+.nav-cta:hover { transform:translateY(-1px); box-shadow:0 8px 24px var(--primary-g); }
+.hamburger {
+  display:none; flex-direction:column; gap:5px;
+  padding:8px; cursor:none;
+}
+.hamburger span {
+  width:22px; height:2px; background:#fff;
+  border-radius:2px; display:block; transition:var(--tr);
+}
+.hamburger.active span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity:0; }
+.hamburger.active span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+/* Mobile nav */
+@media(max-width:900px) {
+  .nav-links {
+    position:fixed; top:68px; left:0; right:0;
+    background:rgba(4,8,15,.97); backdrop-filter:blur(24px);
+    flex-direction:column; align-items:stretch; gap:0;
+    padding:20px; border-bottom:1px solid var(--t10);
+    transform:translateY(-110%); opacity:0;
+    transition:transform .4s ease,opacity .4s ease;
+    pointer-events:none;
+  }
+  .nav-links.open { transform:none; opacity:1; pointer-events:auto; }
+  .nav-link { padding:14px 16px; border-radius:var(--r-sm); font-size:1rem; }
+  .hamburger { display:flex; }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position:relative; min-height:100vh;
+  display:flex; align-items:center;
+  overflow:hidden;
+}
+#heroCanvas {
+  position:absolute; inset:0; z-index:0;
+  width:100%!important; height:100%!important;
+}
+.three-container {
+  position:absolute; right:0; top:0; bottom:0;
+  width:50%; z-index:1; pointer-events:none;
+}
+@media(max-width:900px) { .three-container { display:none; } }
+.hero-content {
+  position:relative; z-index:2;
+  max-width:640px; padding:120px 32px 100px;
+  margin-left:max(32px, calc(50vw - 660px));
+}
+.hero-badge {
+  display:inline-flex; align-items:center; gap:10px;
+  background:rgba(0,229,255,.07); border:1px solid rgba(0,229,255,.22);
+  border-radius:var(--r-full); padding:7px 18px 7px 10px;
+  margin-bottom:24px; font-size:.78rem; font-weight:700;
+  color:var(--cyan); letter-spacing:.06em; text-transform:uppercase;
+}
+.badge-dot {
+  width:8px; height:8px; border-radius:50%;
+  background:#4CAF50; animation:pulseDot 2s ease-in-out infinite;
+}
+.hero-title {
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:clamp(2.8rem,5.5vw,4.5rem);
+  font-weight:800; line-height:1.08; letter-spacing:-.03em;
+  margin-bottom:20px;
+}
+.title-line { display:block; }
+.hero-subtitle {
+  color:var(--t60); font-size:1.08rem; line-height:1.78;
+  max-width:520px; margin-bottom:32px;
+}
+.hero-subtitle strong { color:#fff; }
+.hero-actions { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:36px; }
+.hero-trust {
+  display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+}
+.trust-item {
+  display:flex; align-items:center; gap:7px;
+  font-size:.84rem; font-weight:600; color:var(--t80);
+}
+.trust-item svg { width:16px; height:16px; flex-shrink:0; }
+.trust-sep { width:1px; height:20px; background:var(--t20); }
+.hero-scroll-hint {
+  position:absolute; bottom:32px; left:50%; transform:translateX(-50%);
+  z-index:2; display:flex; flex-direction:column; align-items:center; gap:6px;
+  color:var(--t40); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+}
+.scroll-line {
+  width:1px; height:40px;
+  background:linear-gradient(to bottom,var(--cyan),transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+
+/* ---------- Trust Strip ---------- */
+.trust-strip {
+  background:linear-gradient(90deg,var(--primary),#0EA5E9,var(--primary));
+  background-size:200%; animation:gradShift 8s linear infinite;
+  padding:14px 0; overflow:hidden;
+}
+.strip-track { overflow:hidden; }
+.strip-items {
+  display:flex; white-space:nowrap;
+  animation:marquee 28s linear infinite;
+}
+.strip-item {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:0 32px; font-size:.82rem; font-weight:700;
+  color:rgba(255,255,255,.9); letter-spacing:.03em;
+  border-right:1px solid rgba(255,255,255,.2);
+}
+.strip-item svg { flex-shrink:0; }
+
+/* ---------- Stats ---------- */
+.stats-section {
+  padding:80px 0; background:var(--bg-dark);
+  position:relative; overflow:hidden;
+}
+.stats-section::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 600px 300px at 50% 50%,rgba(5,82,240,.08),transparent 70%);
+  pointer-events:none;
+}
+.stats-grid {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:1px; background:var(--t06);
+  border-radius:var(--r-lg); overflow:hidden;
+}
+.stat-card {
+  padding:36px 24px; text-align:center;
+  background:var(--bg-mid); transition:var(--tr);
+  border-radius:0;
+}
+.stat-card:hover { background:var(--bg-card); }
+.stat-icon {
+  width:48px; height:48px; border-radius:12px;
+  background:linear-gradient(135deg,rgba(5,82,240,.2),rgba(0,229,255,.15));
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 16px;
+}
+.stat-icon svg { width:24px; height:24px; stroke:var(--cyan); }
+.stat-number {
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:2.6rem; font-weight:800;
+  background:linear-gradient(135deg,var(--cyan),#60A5FA);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text; line-height:1;
+  margin-bottom:8px;
+}
+.stat-label { font-size:.85rem; color:var(--t60); font-weight:500; }
+
+/* ---------- Services ---------- */
+.services-section {
+  padding:100px 0; background:var(--bg-deep);
+  position:relative;
+}
+.services-section::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,var(--primary),transparent);
+}
+.services-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+}
+.service-card {
+  background:var(--bg-card); border-radius:var(--r-lg);
+  border:1px solid var(--glass-b); padding:32px;
+  position:relative; overflow:hidden;
+  transition:transform .3s ease, box-shadow .3s ease;
+  transform-style:preserve-3d;
+}
+.service-card:hover {
+  box-shadow:0 24px 60px rgba(5,82,240,.2);
+}
+.card-glow {
+  position:absolute; inset:0; border-radius:var(--r-lg);
+  pointer-events:none; transition:background .3s ease;
+}
+.service-icon-wrap {
+  width:64px; height:64px; margin-bottom:20px;
+}
+.service-icon-wrap svg { width:100%; height:100%; }
+.service-title {
+  font-size:1.12rem; font-weight:700; margin-bottom:12px;
+  line-height:1.3;
+}
+.service-desc { color:var(--t60); font-size:.9rem; line-height:1.7; margin-bottom:16px; }
+.service-features {
+  list-style:none; display:flex; flex-direction:column; gap:7px;
+  margin-bottom:20px;
+}
+.service-features li {
+  color:var(--t60); font-size:.84rem;
+  display:flex; align-items:center; gap:8px;
+}
+.service-features li::before {
+  content:'✓'; color:var(--cyan); font-weight:700; font-size:.85rem;
+}
+.service-link {
+  display:inline-flex; align-items:center; gap:6px;
+  color:var(--cyan); font-size:.85rem; font-weight:700;
+  transition:var(--tr);
+}
+.service-link:hover { gap:10px; }
+.service-link svg { width:16px; height:16px; stroke:var(--cyan); }
+
+/* ---------- How It Works ---------- */
+.how-section {
+  padding:100px 0; background:var(--bg-dark);
+}
+.how-steps {
+  display:flex; align-items:flex-start; gap:0; justify-content:center;
+  flex-wrap:wrap;
+}
+.how-step {
+  flex:1; min-width:220px; max-width:280px;
+  text-align:center; padding:0 16px;
+}
+.step-num {
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:3.5rem; font-weight:900; line-height:1;
+  background:linear-gradient(135deg,var(--primary),var(--cyan));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text; margin-bottom:12px; opacity:.35;
+}
+.step-content { }
+.step-icon {
+  width:56px; height:56px;
+  background:linear-gradient(135deg,rgba(5,82,240,.25),rgba(0,229,255,.15));
+  border-radius:14px; display:flex; align-items:center; justify-content:center;
+  margin:0 auto 14px;
+}
+.step-icon svg { width:28px; height:28px; stroke:var(--cyan); }
+.step-content h3 { font-size:1.05rem; font-weight:700; margin-bottom:10px; }
+.step-content p { font-size:.87rem; color:var(--t60); line-height:1.7; }
+.how-connector {
+  flex:0 0 auto; display:flex; align-items:center;
+  padding:0 4px; padding-top:72px;
+}
+.connector-line {
+  width:48px; height:2px;
+  background:linear-gradient(90deg,var(--primary),var(--cyan));
+  opacity:.35; border-radius:2px;
+}
+
+/* ---------- Why Choose Us ---------- */
+.why-section {
+  padding:100px 0; background:var(--bg-deep);
+  position:relative; overflow:hidden;
+}
+.why-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;
+}
+.why-visual { display:flex; justify-content:center; }
+.why-graphic {
+  position:relative; width:300px; height:300px;
+  display:flex; align-items:center; justify-content:center;
+}
+.why-ring {
+  position:absolute; border-radius:50%;
+  border:1px solid rgba(0,229,255,.15);
+  animation:spinRing 16s linear infinite;
+}
+.why-ring-1 { width:300px; height:300px; animation-duration:22s; }
+.why-ring-2 { width:220px; height:220px; animation-duration:16s; animation-direction:reverse; }
+.why-ring-3 { width:140px; height:140px; animation-duration:10s; }
+.why-center {
+  width:90px; height:90px; border-radius:50%;
+  background:linear-gradient(135deg,rgba(5,82,240,.3),rgba(0,229,255,.2));
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 0 40px rgba(0,229,255,.2);
+}
+.why-features { display:flex; flex-direction:column; gap:24px; margin-top:28px; }
+.why-feature {
+  display:flex; gap:16px; align-items:flex-start;
+  padding:20px; border-radius:var(--r-md);
+  border:1px solid var(--glass-b); background:var(--glass);
+  transition:var(--tr);
+}
+.why-feature:hover { background:rgba(255,255,255,.07); border-color:rgba(0,229,255,.2); }
+.why-feature-icon {
+  width:42px; height:42px; flex-shrink:0;
+  background:rgba(0,229,255,.08); border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+}
+.why-feature-icon svg { width:22px; height:22px; }
+.why-feature h4 { font-size:.98rem; font-weight:700; margin-bottom:6px; }
+.why-feature p { font-size:.86rem; color:var(--t60); line-height:1.7; }
+
+/* ---------- Reviews ---------- */
+.reviews-section {
+  padding:100px 0; background:var(--bg-dark);
+}
+.rating-overview {
+  display:flex; align-items:center; gap:12px; margin-top:16px;
+  justify-content:center;
+}
+.rating-stars { display:flex; gap:3px; }
+.rating-stars svg { width:20px; height:20px; }
+.rating-text { font-size:.9rem; color:var(--t60); }
+.reviews-track-outer { overflow:hidden; margin-top:48px; }
+.reviews-track {
+  display:flex; gap:24px;
+  animation:reviewScroll 28s linear infinite;
+  width:max-content;
+}
+.reviews-track:hover { animation-play-state:paused; }
+.review-card {
+  width:360px; flex-shrink:0; padding:28px;
+}
+.review-stars { font-size:1.2rem; color:var(--gold); margin-bottom:14px; }
+.review-text {
+  font-size:.92rem; color:var(--t80); line-height:1.75;
+  margin-bottom:20px; font-style:italic;
+}
+.review-author { display:flex; align-items:center; gap:12px; }
+.review-avatar {
+  width:42px; height:42px; border-radius:50%; flex-shrink:0;
+  background:linear-gradient(135deg,var(--primary),var(--cyan));
+  display:flex; align-items:center; justify-content:center;
+  font-size:.8rem; font-weight:700; color:#fff;
+}
+.review-author strong { font-size:.9rem; }
+.review-author small { font-size:.78rem; color:var(--t40); }
+
+/* ---------- Service Area ---------- */
+.area-section {
+  padding:100px 0; background:var(--bg-deep);
+}
+.area-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start;
+}
+.area-map { border-radius:var(--r-lg); overflow:hidden; }
+.map-placeholder { border-radius:var(--r-lg); overflow:hidden; }
+.area-cities { }
+.cities-grid {
+  display:grid; grid-template-columns:repeat(2,1fr); gap:10px;
+  margin-bottom:24px;
+}
+.city-item {
+  display:flex; align-items:center; gap:8px;
+  font-size:.88rem; color:var(--t80); padding:6px 0;
+}
+.city-dot {
+  width:7px; height:7px; border-radius:50%;
+  background:var(--cyan); flex-shrink:0;
+}
+
+/* ---------- About ---------- */
+.about-section {
+  padding:100px 0; background:var(--bg-dark);
+}
+.about-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;
+}
+.about-content p {
+  color:var(--t60); font-size:.95rem; line-height:1.8;
+  margin-bottom:16px; margin-top:20px;
+}
+.about-certs {
+  display:flex; gap:12px; flex-wrap:wrap; margin-top:28px;
+}
+.cert-badge {
+  background:var(--bg-card); border:1px solid var(--glass-b);
+  border-radius:var(--r-sm); padding:10px 16px;
+  display:flex; flex-direction:column; align-items:center;
+  min-width:70px;
+}
+.cert-badge span { font-size:1rem; font-weight:800; color:var(--cyan); }
+.cert-badge small { font-size:.7rem; color:var(--t40); font-weight:500; margin-top:2px; }
+.about-image-wrap { position:relative; }
+.about-image-frame {
+  position:relative; border-radius:var(--r-lg); overflow:hidden;
+}
+.about-image-placeholder { border-radius:var(--r-lg); overflow:hidden; }
+.about-badge {
+  position:absolute; bottom:24px; right:24px;
+  background:linear-gradient(135deg,var(--primary),var(--cyan));
+  border-radius:var(--r-md); padding:16px 20px;
+  text-align:center;
+}
+.about-badge-num {
+  font-size:2rem; font-weight:900; color:#fff; line-height:1;
+}
+.about-badge-txt {
+  font-size:.72rem; color:rgba(255,255,255,.8); font-weight:600;
+  text-transform:uppercase; letter-spacing:.06em;
+}
+
+/* ---------- CTA Section ---------- */
+.cta-section {
+  position:relative; padding:100px 0; overflow:hidden;
+  background:var(--bg-deep);
+}
+#ctaCanvas {
+  position:absolute; inset:0; z-index:0;
+  width:100%!important; height:100%!important;
+}
+.cta-content {
+  position:relative; z-index:1; text-align:center;
+  max-width:700px; margin:0 auto;
+}
+.cta-title {
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:clamp(2.2rem,4.5vw,3.5rem);
+  font-weight:800; line-height:1.12; letter-spacing:-.02em;
+  margin-bottom:18px;
+}
+.cta-desc {
+  font-size:1.08rem; color:var(--t60); line-height:1.75;
+  margin-bottom:36px;
+}
+.cta-actions { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:24px; }
+.cta-guarantees {
+  display:flex; gap:24px; justify-content:center; flex-wrap:wrap;
+  color:var(--t60); font-size:.84rem;
+}
+.cta-guarantees span { display:flex; align-items:center; gap:6px; }
+
+/* ---------- Contact ---------- */
+.contact-section {
+  padding:100px 0; background:var(--bg-dark);
+}
+.contact-grid {
+  display:grid; grid-template-columns:1.4fr 1fr; gap:40px; align-items:start;
+}
+.contact-form-wrap { padding:40px; position:relative; }
+form .form-row {
+  display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;
+}
+.form-group { display:flex; flex-direction:column; gap:6px; margin-bottom:16px; }
+.form-group label { font-size:.84rem; font-weight:600; color:var(--t60); }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding:12px 16px; border-radius:var(--r-sm);
+  background:rgba(255,255,255,.05); border:1px solid var(--glass-b);
+  color:#fff; font-size:.9rem; font-family:inherit;
+  transition:var(--tr); outline:none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color:var(--cyan); background:rgba(0,229,255,.06);
+  box-shadow:0 0 0 3px rgba(0,229,255,.1);
+}
+.form-group.error input,
+.form-group.error select {
+  border-color:var(--accent);
+}
+select option { background:var(--bg-dark); color:#fff; }
+.form-note {
+  text-align:center; font-size:.78rem; color:var(--t40); margin-top:12px;
+}
+.form-success {
+  display:none; flex-direction:column; align-items:center;
+  justify-content:center; gap:16px; text-align:center;
+  padding:40px; min-height:300px;
+}
+.form-success.visible { display:flex; }
+.form-success h3 { font-size:1.5rem; font-weight:700; }
+.form-success p { color:var(--t60); }
+.contact-info { display:flex; flex-direction:column; gap:16px; }
+.contact-card {
+  display:flex; align-items:flex-start; gap:16px;
+  padding:20px 24px;
+}
+.contact-icon {
+  width:44px; height:44px; border-radius:10px;
+  background:rgba(0,229,255,.08);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.contact-icon svg { width:22px; height:22px; }
+.contact-card strong { display:block; font-weight:700; margin-bottom:4px; }
+.contact-card a,
+.contact-card span {
+  display:block; font-size:.9rem; color:var(--t60); transition:var(--tr);
+}
+.contact-card a:hover { color:var(--cyan); }
+.contact-card small { font-size:.78rem; color:var(--t40); }
+
+/* ---------- Footer ---------- */
+.footer { background:var(--bg-deep); border-top:1px solid var(--t06); }
+.footer-top { padding:72px 0 48px; }
+.footer-grid {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1.2fr; gap:40px;
+}
+.footer-brand { }
+.footer-brand img { height:44px; filter:brightness(0) invert(1) opacity(.85); margin-bottom:16px; }
+.footer-brand p { font-size:.87rem; color:var(--t40); line-height:1.75; max-width:300px; }
+.footer-social { display:flex; gap:10px; margin-top:20px; }
+.social-link {
+  width:38px; height:38px; border-radius:var(--r-sm);
+  background:var(--glass); border:1px solid var(--glass-b);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--t60); transition:var(--tr);
+}
+.social-link svg { width:16px; height:16px; }
+.social-link:hover { background:rgba(5,82,240,.3); color:#fff; border-color:rgba(5,82,240,.5); }
+.footer-col h4 {
+  font-size:.88rem; font-weight:700; color:#fff;
+  text-transform:uppercase; letter-spacing:.08em; margin-bottom:16px;
+}
+.footer-col ul { display:flex; flex-direction:column; gap:10px; }
+.footer-col a { font-size:.87rem; color:var(--t40); transition:var(--tr); }
+.footer-col a:hover { color:#fff; }
+.footer-contact-list li { font-size:.87rem; color:var(--t40); }
+.footer-bottom {
+  padding:20px 0; border-top:1px solid var(--t06);
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  text-align:center;
+}
+.footer-bottom p { font-size:.78rem; color:var(--t40); }
+.footer-bottom a { color:var(--t60); transition:var(--tr); }
+.footer-bottom a:hover { color:#fff; }
+
+/* ---------- Keyframes ---------- */
+@keyframes spinFade {
+  0%,100% { transform:rotate(0deg) scale(1); opacity:.6; }
+  50% { transform:rotate(180deg) scale(1.1); opacity:1; }
+}
+@keyframes pulseDot {
+  0%,100% { box-shadow:0 0 0 0 rgba(76,175,80,.5); }
+  50% { box-shadow:0 0 0 6px rgba(76,175,80,0); }
+}
+@keyframes floatPulse {
+  0%,100% { transform:translateY(0) scale(1); }
+  50% { transform:translateY(-6px) scale(1.05); }
+}
+@keyframes scrollPulse {
+  0%,100% { opacity:.3; transform:scaleY(1); }
+  50% { opacity:1; transform:scaleY(1.2); }
+}
+@keyframes gradShift {
+  0% { background-position:0% 50%; }
+  100% { background-position:200% 50%; }
+}
+@keyframes marquee {
+  0% { transform:translateX(0); }
+  100% { transform:translateX(-50%); }
+}
+@keyframes reviewScroll {
+  0% { transform:translateX(0); }
+  100% { transform:translateX(calc(-50% - 12px)); }
+}
+@keyframes spinRing {
+  from { transform:rotate(0deg); }
+  to   { transform:rotate(360deg); }
+}
+@keyframes mapPulse {
+  0%,100% { opacity:.3; transform:scale(1); }
+  50% { opacity:1; transform:scale(1.3); }
+}
+.map-pulse-ring { animation:mapPulse 2s ease-in-out infinite; }
+
+/* ---------- Responsive ---------- */
+@media(max-width:1100px) {
+  .services-grid { grid-template-columns:repeat(2,1fr); }
+  .footer-grid { grid-template-columns:1fr 1fr 1fr; }
+  .footer-brand { grid-column:1/-1; }
+  .stats-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:900px) {
+  .why-grid,
+  .area-grid,
+  .about-grid,
+  .contact-grid { grid-template-columns:1fr; }
+  .how-steps { flex-direction:column; align-items:center; }
+  .how-connector { padding:0; transform:rotate(90deg); }
+  .hero-content { max-width:100%; padding:120px 24px 80px; }
+}
+@media(max-width:640px) {
+  .container { padding:0 18px; }
+  .nav-container { padding:0 18px; }
+  .services-grid { grid-template-columns:1fr; }
+  .stats-grid { grid-template-columns:repeat(2,1fr); }
+  .cities-grid { grid-template-columns:1fr 1fr; }
+  .footer-grid { grid-template-columns:1fr; }
+  .footer-brand { grid-column:auto; }
+  .form-row { grid-template-columns:1fr; }
+  .cta-actions, .hero-actions { flex-direction:column; align-items:stretch; }
+  .hero-trust { gap:12px; }
+  .trust-sep { display:none; }
+  .why-graphic { width:220px; height:220px; }
+  .why-ring-1 { width:220px; height:220px; }
+  .why-ring-2 { width:160px; height:160px; }
+  .why-ring-3 { width:100px; height:100px; }
+  .review-card { width:300px; }
+  .section-title { font-size:1.9rem; }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="28" stroke="#00E5FF" stroke-width="2" opacity="0.4"/>
+          <path d="M30 10 L50 30 L30 50 L10 30 Z" stroke="#0552F0" stroke-width="2" fill="none"/>
+          <circle cx="30" cy="30" r="8" fill="#00E5FF"/>
+        </svg>
+      </div>
+      <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+      <div class="loader-pct" id="loaderPct">0%</div>
+    </div>
+  </div>
+
+  <!-- CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- PHONE FLOAT -->
+  <a href="tel:+18005551234" class="phone-float" aria-label="Call us now">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+  </a>
+
+  <!-- BACK TO TOP -->
+  <button class="back-top" id="backTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" aria-label="Home">
+        <img id="navLogo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCADIAMgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7LooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKiluraKZIZbiJJJPuIzgM30Hei2uILqIS200c0Z6NG4YfmKLCuiWiiigYUUUUAFFFFABRRRQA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a7eaOJ1YFj5TMFAboQMferU1bwBr1p4h1HXPBfjMeH21YiXUbeWyW5heUDBmQMQUYjr1q70b3j+K/wCH3RklieW1TXW+j116dNn+Fh+s+JvFej6x8P8AS9TXS47vWbuWDVFtlZ4/ljLDy2bBHPrmuJvfiP4ruviPrXhi08V+HNHeDVPsNhb3elTTPNnG35kO0cnHOK7+98FSz3vgufUPFMl5deHLiWZ5rqNfNvS0e05wQFxn0PGM+tX/AAZ4btvD2r+I9XbVYLlNd1EXqjaFEWVChd2Tu5HXikp04q9ru36/5FSp15SsnZX/AAt5NdTKg8XarY/E7UPD+rS2z6fp/hlNTneKEhjKHw5Bz93AOB+tYvhnV/i54q0u08XaVL4YstNvGElrpV1FIzm3LYDPMvRyOcAYrsD4Phb4j3/i6e9SWC70ddLks2j4x5m4sWzznOMY/GuV034d+JtEhh0PQvibcad4bWbNvamzie5iXO7ykmY/d+oPHahOnbS19N194SjWvrdq72av5fL+rHqy5wM4z3xS0ijCgEk47nvS1yHohRRRQAUUUUAFFFFABRRRQAUUUUAMniSeCSGQEpIpVgCRkEYPI5rD0PTLLwT4Pa0huNRu7LTopZV85zPMIxlgi92wPlUdcAVv0U09LdCXFN36nDzeKPBPi/SNM0zUbwW7a3bi6tLK7Hk3DIpJyFPQjafwB7VYi+IfhNotI/sm6fU7bUb/APs23l06EzRRyhQcORwqgEc/0Bx1cttbyzJNJBE8kf3HZASv0PaltreC2iEVvDHDGOixqFH5CqvDsRar3X3f8EyNb8NWWr6/o2tXF1fxT6Q8jwRw3BSKQuu0+Yo+8PStuiipbbLUUm2upT1jT4tTsTayu6DcrhlAOGUgjgggjI6EEVjHwZpnny3AnujPIIwZHKvgoFAO0rt52jIxg4HoMdLRTUmthSpxk7tHOf8ACHaWUETy3bwAKFjMgABBjycgZ58pM8+uMZqbU/C2m37ReZJcxxRWjWaQxyYjETKVZcY5yMZ/3V9K3aKOeXcXsodjmU8FaWkwlWe7ZisyuZHDs4lVVbJIznCLg+1PtvB+mW0VukEtwvkEFS+2TOC5O7cpBJ8xuTz0989HRT9pLuJUYLoYtr4bs7e3uYBc3ki3NwtzJvkBPmBg24ccZIGR044xUGneEdO06SB7Ka4jEB+RW2OFXaihQGU7R+7U8YI5GcYA6Gilzy7j9lDsIoIUAsWIHU96WiipNAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP//Z" alt="AirElite HVAC Logo" height="48"/>
+      </a>
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+        <li><a href="#why-us" class="nav-link">Why Us</a></li>
+        <li><a href="#reviews" class="nav-link">Reviews</a></li>
+        <li><a href="#service-area" class="nav-link">Service Area</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link nav-cta">Free Estimate</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div id="threeCanvas" class="three-container" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span class="badge-dot"></span> Serving 50+ Cities — Licensed &amp; Insured
+      </div>
+      <h1 class="hero-title reveal">
+        <span class="title-line">Premium Climate</span>
+        <span class="title-line gradient-text">Control Solutions</span>
+      </h1>
+      <p class="hero-subtitle reveal">
+        Expert HVAC installation, repair &amp; maintenance for residential &amp; commercial properties. 
+        24/7 emergency service. <strong>100% satisfaction guaranteed.</strong>
+      </p>
+      <div class="hero-actions reveal">
+        <a href="#contact" class="btn btn-primary magnetic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Get Free Estimate
+        </a>
+        <a href="tel:+18005551234" class="btn btn-outline magnetic">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          (800) 555-1234
+        </a>
+      </div>
+      <div class="hero-trust reveal">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span>4.9/5 Rating</span>
+        </div>
+        <div class="trust-sep"></div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          <span>Licensed &amp; Insured</span>
+        </div>
+        <div class="trust-sep"></div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FF6B35" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span>24/7 Emergency</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="trust-strip">
+    <div class="strip-track">
+      <div class="strip-items">
+        <span class="strip-item"><svg viewBox="0 0 24 24" fill="#FFD700" width="16"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Google Guaranteed</span>
+        <span class="strip-item">✦ NATE Certified Technicians</span>
+        <span class="strip-item">✦ Same Day Service Available</span>
+        <span class="strip-item">✦ 10-Year Parts Warranty</span>
+        <span class="strip-item">✦ 0% Financing Available</span>
+        <span class="strip-item">✦ EPA 608 Certified</span>
+        <span class="strip-item">✦ Energy Star Partner</span>
+        <span class="strip-item">✦ 15+ Years Experience</span>
+        <span class="strip-item">✦ 12,000+ Happy Customers</span>
+        <span class="strip-item"><svg viewBox="0 0 24 24" fill="#FFD700" width="16"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Google Guaranteed</span>
+        <span class="strip-item">✦ NATE Certified Technicians</span>
+        <span class="strip-item">✦ Same Day Service Available</span>
+        <span class="strip-item">✦ 10-Year Parts Warranty</span>
+        <span class="strip-item">✦ 0% Financing Available</span>
+        <span class="strip-item">✦ EPA 608 Certified</span>
+        <span class="strip-item">✦ Energy Star Partner</span>
+        <span class="strip-item">✦ 15+ Years Experience</span>
+        <span class="strip-item">✦ 12,000+ Happy Customers</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <section id="stats" class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card glass reveal" data-count="12000" data-suffix="+">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+          <div class="stat-number" data-target="12000">0</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat-card glass reveal" data-count="15" data-suffix="+">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div class="stat-number" data-target="15">0</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-card glass reveal" data-count="50" data-suffix="+">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg></div>
+          <div class="stat-number" data-target="50">0</div>
+          <div class="stat-label">Cities Served</div>
+        </div>
+        <div class="stat-card glass reveal" data-count="99" data-suffix="%">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+          <div class="stat-number" data-target="99">0</div>
+          <div class="stat-label">Satisfaction Rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="services-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Our Services</div>
+        <h2 class="section-title">Complete HVAC <span class="gradient-text">Solutions</span></h2>
+        <p class="section-desc">From emergency repairs to full system installations, we handle every aspect of your home and business comfort needs.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card tilt-card reveal">
+          <div class="card-glow"></div>
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="8" width="48" height="28" rx="6" stroke="#00E5FF" stroke-width="2"/>
+              <rect x="14" y="14" width="36" height="16" rx="3" fill="#0552F020"/>
+              <line x1="14" y1="20" x2="50" y2="20" stroke="#00E5FF" stroke-width="1.5" opacity="0.5"/>
+              <line x1="14" y1="26" x2="50" y2="26" stroke="#00E5FF" stroke-width="1.5" opacity="0.5"/>
+              <rect x="24" y="36" width="16" height="8" rx="2" stroke="#00E5FF" stroke-width="2"/>
+              <line x1="20" y1="44" x2="44" y2="44" stroke="#00E5FF" stroke-width="2"/>
+              <circle cx="32" cy="12" r="2" fill="#00E5FF"/>
+            </svg>
+          </div>
+          <h3 class="service-title">AC Installation &amp; Replacement</h3>
+          <p class="service-desc">Professional installation of energy-efficient air conditioning systems. We work with all major brands and size homes perfectly.</p>
+          <ul class="service-features">
+            <li>Free load calculation</li>
+            <li>Energy Star certified units</li>
+            <li>10-year parts warranty</li>
+          </ul>
+          <a href="#contact" class="service-link">Get Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+
+        <div class="service-card tilt-card reveal">
+          <div class="card-glow"></div>
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 8 L52 20 L52 44 L32 56 L12 44 L12 20 Z" stroke="#FF6B35" stroke-width="2"/>
+              <path d="M32 20 L42 26 L42 38 L32 44 L22 38 L22 26 Z" stroke="#FF6B35" stroke-width="1.5" fill="#FF6B3510"/>
+              <circle cx="32" cy="32" r="6" fill="#FF6B35" opacity="0.6"/>
+              <line x1="32" y1="8" x2="32" y2="20" stroke="#FF6B35" stroke-width="1.5"/>
+              <line x1="32" y1="44" x2="32" y2="56" stroke="#FF6B35" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3 class="service-title">Heating System Services</h3>
+          <p class="service-desc">Expert furnace, heat pump, and boiler installation, repair, and maintenance to keep you warm all winter long.</p>
+          <ul class="service-features">
+            <li>Gas &amp; electric systems</li>
+            <li>Heat pump specialists</li>
+            <li>Winter tune-ups</li>
+          </ul>
+          <a href="#contact" class="service-link">Get Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+
+        <div class="service-card tilt-card reveal">
+          <div class="card-glow"></div>
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="22" stroke="#0552F0" stroke-width="2"/>
+              <circle cx="32" cy="32" r="14" stroke="#0552F0" stroke-width="1.5" fill="#0552F010"/>
+              <path d="M32 10 L32 18 M32 46 L32 54 M10 32 L18 32 M46 32 L54 32" stroke="#00E5FF" stroke-width="2" stroke-linecap="round"/>
+              <path d="M32 24 L36 32 L32 40 L28 32 Z" fill="#00E5FF"/>
+              <circle cx="32" cy="32" r="4" fill="#0552F0"/>
+            </svg>
+          </div>
+          <h3 class="service-title">AC &amp; Heating Repair</h3>
+          <p class="service-desc">Fast, reliable repair service for all makes and models. Same-day service available for emergency situations.</p>
+          <ul class="service-features">
+            <li>Same-day emergency service</li>
+            <li>All makes &amp; models</li>
+            <li>90-day repair guarantee</li>
+          </ul>
+          <a href="#contact" class="service-link">Get Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+
+        <div class="service-card tilt-card reveal">
+          <div class="card-glow"></div>
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="18" width="44" height="28" rx="4" stroke="#00E5FF" stroke-width="2"/>
+              <path d="M10 28 L54 28" stroke="#00E5FF" stroke-width="1.5"/>
+              <rect x="18" y="22" width="6" height="4" rx="1" fill="#00E5FF" opacity="0.6"/>
+              <circle cx="40" cy="38" r="7" stroke="#0552F0" stroke-width="2"/>
+              <path d="M37 38 L40 35 L43 38 L40 41 Z" fill="#0552F0"/>
+              <path d="M24" y1="34" x2="32" y2="34" stroke="#00E5FF" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="24" y1="34" x2="32" y2="34" stroke="#00E5FF" stroke-width="1.5"/>
+              <line x1="24" y1="38" x2="32" y2="38" stroke="#00E5FF" stroke-width="1.5"/>
+              <line x1="24" y1="42" x2="30" y2="42" stroke="#00E5FF" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3 class="service-title">Preventive Maintenance</h3>
+          <p class="service-desc">Regular tune-ups and inspections extend equipment life, improve efficiency, and prevent costly breakdowns.</p>
+          <ul class="service-features">
+            <li>Annual service plans</li>
+            <li>Filter replacements</li>
+            <li>Priority scheduling</li>
+          </ul>
+          <a href="#contact" class="service-link">Get Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+
+        <div class="service-card tilt-card reveal">
+          <div class="card-glow"></div>
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 52 L32 12 L56 52 Z" stroke="#FF6B35" stroke-width="2" fill="#FF6B3508"/>
+              <line x1="32" y1="28" x2="32" y2="42" stroke="#FF6B35" stroke-width="2"/>
+              <circle cx="32" cy="46" r="2.5" fill="#FF6B35"/>
+              <path d="M20 52 L44 52" stroke="#FF6B35" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="service-title">Emergency HVAC Service</h3>
+          <p class="service-desc">24/7 emergency response. When your system fails at the worst time, we're there within hours — guaranteed.</p>
+          <ul class="service-features">
+            <li>24/7 availability</li>
+            <li>2-hour response time</li>
+            <li>No overtime charges</li>
+          </ul>
+          <a href="#contact" class="service-link">Get Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+
+        <div class="service-card tilt-card reveal">
+          <div class="card-glow"></div>
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="24" width="48" height="24" rx="4" stroke="#0552F0" stroke-width="2"/>
+              <path d="M8 32 L56 32" stroke="#0552F0" stroke-width="1.5" opacity="0.5"/>
+              <path d="M20 8 L20 24 M32 8 L32 24 M44 8 L44 24" stroke="#00E5FF" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="20" cy="38" r="5" stroke="#00E5FF" stroke-width="1.5" fill="#00E5FF10"/>
+              <circle cx="32" cy="38" r="5" stroke="#00E5FF" stroke-width="1.5" fill="#00E5FF10"/>
+              <circle cx="44" cy="38" r="5" stroke="#00E5FF" stroke-width="1.5" fill="#00E5FF10"/>
+            </svg>
+          </div>
+          <h3 class="service-title">Indoor Air Quality</h3>
+          <p class="service-desc">Advanced air purification, humidity control, and ventilation systems for healthier indoor environments.</p>
+          <ul class="service-features">
+            <li>HEPA filtration</li>
+            <li>UV air sanitizers</li>
+            <li>Whole-home dehumidifiers</li>
+          </ul>
+          <a href="#contact" class="service-link">Get Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" class="how-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Our Process</div>
+        <h2 class="section-title">Simple, <span class="gradient-text">Transparent</span> Process</h2>
+        <p class="section-desc">We make HVAC service stress-free with our clear, customer-first approach every step of the way.</p>
+      </div>
+      <div class="how-steps">
+        <div class="how-step reveal">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 4C11.163 4 4 11.163 4 20s7.163 16 16 16 16-7.163 16-16S28.837 4 20 4z"/><path d="M20 12v8l4 4"/></svg>
+            </div>
+            <h3>Schedule Online or Call</h3>
+            <p>Book in minutes online or call our 24/7 line. Choose a time that works for you — we offer morning, afternoon, and evening slots.</p>
+          </div>
+        </div>
+        <div class="how-connector" aria-hidden="true"><div class="connector-line"></div></div>
+        <div class="how-step reveal">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 20h24M20 8v24"/><circle cx="20" cy="20" r="16"/></svg>
+            </div>
+            <h3>Expert Diagnosis</h3>
+            <p>Our NATE-certified technician arrives on time, performs a thorough inspection, and provides a clear upfront quote — no hidden fees.</p>
+          </div>
+        </div>
+        <div class="how-connector" aria-hidden="true"><div class="connector-line"></div></div>
+        <div class="how-step reveal">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 20l8 8 14-14"/><circle cx="20" cy="20" r="16"/></svg>
+            </div>
+            <h3>Professional Service</h3>
+            <p>We complete the work efficiently using premium parts. Your home stays clean — we use drop cloths and wear shoe covers.</p>
+          </div>
+        </div>
+        <div class="how-connector" aria-hidden="true"><div class="connector-line"></div></div>
+        <div class="how-step reveal">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 6l3.09 6.26L30 13.27l-5 4.87 1.18 6.88L20 21.77l-6.18 3.25L15 18.14 10 13.27l6.91-1.01L20 6z"/></svg>
+            </div>
+            <h3>Follow-Up &amp; Warranty</h3>
+            <p>We follow up to ensure your satisfaction. All work is backed by our 90-day service guarantee and manufacturer warranties.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why-us" class="why-section">
+    <div class="container">
+      <div class="why-grid">
+        <div class="why-visual reveal">
+          <div class="why-graphic">
+            <div class="why-ring why-ring-1"></div>
+            <div class="why-ring why-ring-2"></div>
+            <div class="why-ring why-ring-3"></div>
+            <div class="why-center">
+              <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" width="80">
+                <circle cx="40" cy="40" r="36" stroke="#00E5FF" stroke-width="1.5" opacity="0.4"/>
+                <path d="M40 16 L58 26 L58 54 L40 64 L22 54 L22 26 Z" stroke="#0552F0" stroke-width="2"/>
+                <path d="M40 28 L50 34 L50 46 L40 52 L30 46 L30 34 Z" fill="#0552F020" stroke="#00E5FF" stroke-width="1.5"/>
+                <path d="M34 40 L38 44 L46 36" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="why-content reveal">
+          <div class="section-tag">Why Choose Us</div>
+          <h2 class="section-title">The AirElite <span class="gradient-text">Difference</span></h2>
+          <div class="why-features">
+            <div class="why-feature">
+              <div class="why-feature-icon"><svg viewBox="0 0 24 24" fill="#00E5FF"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+              <div>
+                <h4>NATE-Certified Technicians</h4>
+                <p>Every technician holds NATE certification — the industry's highest standard — plus ongoing training on the latest systems.</p>
+              </div>
+            </div>
+            <div class="why-feature">
+              <div class="why-feature-icon"><svg viewBox="0 0 24 24" fill="#FF6B35"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+              <div>
+                <h4>2-Hour Emergency Response</h4>
+                <p>No matter the day or hour, our on-call technicians respond within 2 hours. We understand comfort can't wait.</p>
+              </div>
+            </div>
+            <div class="why-feature">
+              <div class="why-feature-icon"><svg viewBox="0 0 24 24" fill="#0552F0"><path d="M9 14l-4-4 4-4M15 10h-3m0 0H9m3 0l4 4-4 4"/></svg></div>
+              <div>
+                <h4>Transparent Flat-Rate Pricing</h4>
+                <p>We quote before we start. The price we give is the price you pay — no surprises, no upsells, no overtime charges.</p>
+              </div>
+            </div>
+            <div class="why-feature">
+              <div class="why-feature-icon"><svg viewBox="0 0 24 24" fill="#00E5FF"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+              <div>
+                <h4>100% Satisfaction Guarantee</h4>
+                <p>If you're not completely satisfied, we make it right at no extra cost. Your comfort is our only goal.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="reviews-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Testimonials</div>
+        <h2 class="section-title">What Our <span class="gradient-text">Customers Say</span></h2>
+        <div class="rating-overview">
+          <div class="rating-stars">
+            <svg viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <span class="rating-text">4.9 out of 5 based on 2,400+ reviews</span>
+        </div>
+      </div>
+      <div class="reviews-track-outer">
+        <div class="reviews-track">
+          <div class="review-card glass">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"AC went out on the hottest day of the year. AirElite had a technician at my door in under 2 hours. Fixed the issue same day. Absolutely outstanding service!"</p>
+            <div class="review-author">
+              <div class="review-avatar">JM</div>
+              <div><strong>James M.</strong><br><small>Houston, TX — Verified Customer</small></div>
+            </div>
+          </div>
+          <div class="review-card glass">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"I've used several HVAC companies over the years and AirElite is hands-down the best. The technician was professional, explained everything clearly, and the price was fair."</p>
+            <div class="review-author">
+              <div class="review-avatar">SR</div>
+              <div><strong>Sarah R.</strong><br><small>Dallas, TX — Verified Customer</small></div>
+            </div>
+          </div>
+          <div class="review-card glass">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Installed a brand new system in our office building. The team was incredibly professional, minimal disruption to our business, and the install was flawless. Highly recommend!"</p>
+            <div class="review-author">
+              <div class="review-avatar">DK</div>
+              <div><strong>David K.</strong><br><small>Austin, TX — Commercial Client</small></div>
+            </div>
+          </div>
+          <div class="review-card glass">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"The maintenance plan is incredible value. They caught a small issue before it became a major repair. Saved me thousands. I'll never use anyone else."</p>
+            <div class="review-author">
+              <div class="review-avatar">ML</div>
+              <div><strong>Maria L.</strong><br><small>San Antonio, TX — Verified Customer</small></div>
+            </div>
+          </div>
+          <div class="review-card glass">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Used the 0% financing option for a complete system replacement. The process was smooth and the new system has cut my energy bills by 30%. Amazing work!"</p>
+            <div class="review-author">
+              <div class="review-avatar">RT</div>
+              <div><strong>Robert T.</strong><br><small>Fort Worth, TX — Verified Customer</small></div>
+            </div>
+          </div>
+          <div class="review-card glass">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Called at 2am when our heater died in a cold snap. Technician arrived by 4am and had heat restored before morning. This company truly cares about their customers."</p>
+            <div class="review-author">
+              <div class="review-avatar">AL</div>
+              <div><strong>Amanda L.</strong><br><small>Plano, TX — Verified Customer</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE AREA -->
+  <section id="service-area" class="area-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Coverage</div>
+        <h2 class="section-title">Our <span class="gradient-text">Service Area</span></h2>
+        <p class="section-desc">We proudly serve the greater metropolitan area and surrounding communities.</p>
+      </div>
+      <div class="area-grid reveal">
+        <div class="area-map">
+          <div class="map-placeholder">
+            <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%">
+              <rect width="400" height="300" rx="12" fill="#0A1628"/>
+              <circle cx="200" cy="150" r="100" fill="#0552F010" stroke="#0552F040" stroke-width="1"/>
+              <circle cx="200" cy="150" r="70" fill="#0552F015" stroke="#0552F060" stroke-width="1"/>
+              <circle cx="200" cy="150" r="40" fill="#0552F020" stroke="#00E5FF50" stroke-width="1.5"/>
+              <circle cx="200" cy="150" r="8" fill="#00E5FF" opacity="0.9"/>
+              <circle cx="200" cy="150" r="16" fill="#00E5FF20" class="map-pulse-ring"/>
+              <text x="200" y="185" text-anchor="middle" fill="#00E5FF" font-size="11" font-family="sans-serif">Service Center</text>
+              <circle cx="140" cy="100" r="5" fill="#FF6B35" opacity="0.8"/>
+              <circle cx="270" cy="110" r="5" fill="#FF6B35" opacity="0.8"/>
+              <circle cx="150" cy="200" r="5" fill="#FF6B35" opacity="0.8"/>
+              <circle cx="260" cy="195" r="5" fill="#FF6B35" opacity="0.8"/>
+              <circle cx="200" cy="80" r="5" fill="#FF6B35" opacity="0.8"/>
+              <circle cx="310" cy="160" r="5" fill="#FF6B35" opacity="0.8"/>
+              <circle cx="90" cy="155" r="5" fill="#FF6B35" opacity="0.8"/>
+              <text x="200" y="265" text-anchor="middle" fill="#ffffff40" font-size="10" font-family="sans-serif">50+ Cities Covered</text>
+            </svg>
+          </div>
+        </div>
+        <div class="area-cities">
+          <div class="cities-grid">
+            <div class="city-item"><span class="city-dot"></span>Houston</div>
+            <div class="city-item"><span class="city-dot"></span>Dallas</div>
+            <div class="city-item"><span class="city-dot"></span>Austin</div>
+            <div class="city-item"><span class="city-dot"></span>San Antonio</div>
+            <div class="city-item"><span class="city-dot"></span>Fort Worth</div>
+            <div class="city-item"><span class="city-dot"></span>Plano</div>
+            <div class="city-item"><span class="city-dot"></span>Irving</div>
+            <div class="city-item"><span class="city-dot"></span>Garland</div>
+            <div class="city-item"><span class="city-dot"></span>Frisco</div>
+            <div class="city-item"><span class="city-dot"></span>McKinney</div>
+            <div class="city-item"><span class="city-dot"></span>Arlington</div>
+            <div class="city-item"><span class="city-dot"></span>Mesquite</div>
+            <div class="city-item"><span class="city-dot"></span>Killeen</div>
+            <div class="city-item"><span class="city-dot"></span>Waco</div>
+            <div class="city-item"><span class="city-dot"></span>Lubbock</div>
+            <div class="city-item"><span class="city-dot"></span>Amarillo</div>
+            <div class="city-item"><span class="city-dot"></span>El Paso</div>
+            <div class="city-item"><span class="city-dot"></span>Corpus Christi</div>
+            <div class="city-item"><span class="city-dot"></span>Laredo</div>
+            <div class="city-item"><span class="city-dot">+</span>30+ More Cities</div>
+          </div>
+          <a href="#contact" class="btn btn-outline" style="margin-top:2rem;">Check Your Area</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content reveal">
+          <div class="section-tag">Our Story</div>
+          <h2 class="section-title">15 Years of <span class="gradient-text">Trusted Service</span></h2>
+          <p>Founded in 2009, AirElite HVAC began with a simple mission: deliver honest, high-quality HVAC service at fair prices. What started as a two-person operation has grown into a team of 80+ certified professionals serving tens of thousands of homes and businesses.</p>
+          <p>We believe everyone deserves to be comfortable in their own space. That's why we offer flexible financing, transparent pricing, and the same level of professionalism on every job — whether it's a $99 tune-up or a $20,000 commercial installation.</p>
+          <div class="about-certs">
+            <div class="cert-badge"><span>NATE</span><small>Certified</small></div>
+            <div class="cert-badge"><span>EPA</span><small>608 Certified</small></div>
+            <div class="cert-badge"><span>BBB</span><small>A+ Rating</small></div>
+            <div class="cert-badge"><span>★ 4.9</span><small>Google Rating</small></div>
+          </div>
+        </div>
+        <div class="about-image-wrap reveal">
+          <div class="about-image-frame">
+            <div class="about-image-placeholder">
+              <svg viewBox="0 0 300 250" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%">
+                <rect width="300" height="250" rx="16" fill="#0A1628"/>
+                <rect x="40" y="80" width="100" height="140" rx="8" fill="#0552F020" stroke="#0552F040" stroke-width="1.5"/>
+                <rect x="160" y="50" width="100" height="170" rx="8" fill="#0552F030" stroke="#00E5FF40" stroke-width="1.5"/>
+                <circle cx="90" cy="50" r="30" fill="#00E5FF10" stroke="#00E5FF40" stroke-width="1.5"/>
+                <path d="M78 50 l8 8 14-16" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="150" y="235" text-anchor="middle" fill="#ffffff30" font-size="11" font-family="sans-serif">Our Professional Team</text>
+              </svg>
+            </div>
+            <div class="about-badge">
+              <div class="about-badge-num">15+</div>
+              <div class="about-badge-txt">Years Trusted</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section">
+    <canvas id="ctaCanvas" aria-hidden="true"></canvas>
+    <div class="container">
+      <div class="cta-content reveal">
+        <div class="section-tag" style="color:#fff;border-color:#ffffff30;background:transparent;">Limited Time Offer</div>
+        <h2 class="cta-title">Ready for <span class="gradient-text">Perfect Climate?</span></h2>
+        <p class="cta-desc">Schedule your free estimate today and receive a complimentary 21-point system inspection — a $149 value, absolutely free for new customers.</p>
+        <div class="cta-actions">
+          <a href="#contact" class="btn btn-primary magnetic" style="font-size:1.15rem;padding:1.1rem 2.5rem;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Get Free Estimate
+          </a>
+          <a href="tel:+18005551234" class="btn btn-glass magnetic">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+            (800) 555-1234
+          </a>
+        </div>
+        <div class="cta-guarantees">
+          <span><svg viewBox="0 0 16 16" fill="#00E5FF" width="14"><path d="M8 1l1.854 3.755L14 5.882l-3 2.924.708 4.132L8 10.771 5.292 12.938 6 8.806 3 5.882l4.146-.627L8 1z"/></svg> No obligation</span>
+          <span><svg viewBox="0 0 16 16" fill="#00E5FF" width="14"><path d="M8 1l1.854 3.755L14 5.882l-3 2.924.708 4.132L8 10.771 5.292 12.938 6 8.806 3 5.882l4.146-.627L8 1z"/></svg> No hidden fees</span>
+          <span><svg viewBox="0 0 16 16" fill="#00E5FF" width="14"><path d="M8 1l1.854 3.755L14 5.882l-3 2.924.708 4.132L8 10.771 5.292 12.938 6 8.806 3 5.882l4.146-.627L8 1z"/></svg> 100% satisfaction guaranteed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Contact Us</div>
+        <h2 class="section-title">Get Your <span class="gradient-text">Free Estimate</span></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-form-wrap glass reveal">
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" name="fname" placeholder="John" required autocomplete="given-name"/>
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" name="lname" placeholder="Smith" required autocomplete="family-name"/>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="john@example.com" required autocomplete="email"/>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="(555) 555-5555" autocomplete="tel"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="service">Service Needed</label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected>Select a service…</option>
+                <option>AC Installation / Replacement</option>
+                <option>Heating System Service</option>
+                <option>AC or Heating Repair</option>
+                <option>Preventive Maintenance</option>
+                <option>Emergency Service</option>
+                <option>Indoor Air Quality</option>
+                <option>Commercial HVAC</option>
+                <option>Other / Not Sure</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message (Optional)</label>
+              <textarea id="message" name="message" rows="4" placeholder="Describe your issue or ask a question…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full magnetic" id="submitBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              Send My Request
+            </button>
+            <p class="form-note">We respond within 1 business hour. Your information is never shared.</p>
+          </form>
+          <div class="form-success" id="formSuccess">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" width="60">
+              <circle cx="30" cy="30" r="28" stroke="#00E5FF" stroke-width="2"/>
+              <path d="M18 30l9 9 16-18" stroke="#00E5FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3>Request Received!</h3>
+            <p>Thank you! A member of our team will contact you within 1 hour to schedule your free estimate.</p>
+          </div>
+        </div>
+        <div class="contact-info reveal">
+          <div class="contact-card glass">
+            <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="2"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></div>
+            <div>
+              <strong>Call / Text</strong>
+              <a href="tel:+18005551234">(800) 555-1234</a>
+              <small>24/7 Emergency Line</small>
+            </div>
+          </div>
+          <div class="contact-card glass">
+            <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#FF6B35" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+            <div>
+              <strong>Email Us</strong>
+              <a href="mailto:service@airelitehvac.com">service@airelitehvac.com</a>
+              <small>Response within 1 hour</small>
+            </div>
+          </div>
+          <div class="contact-card glass">
+            <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0552F0" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <div>
+              <strong>Business Hours</strong>
+              <span>Mon – Sat: 7am – 8pm</span>
+              <small>Emergency: 24/7</small>
+            </div>
+          </div>
+          <div class="contact-card glass">
+            <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg></div>
+            <div>
+              <strong>Service Area</strong>
+              <span>Greater Metro Area</span>
+              <small>50+ cities covered</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img id="footerLogo" src="data:image/jpeg;base64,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" alt="AirElite HVAC" height="44"/>
+            <p>Your trusted partner for all residential and commercial HVAC needs. Licensed, insured, and committed to your comfort.</p>
+            <div class="footer-social">
+              <a href="#" aria-label="Facebook" class="social-link">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+              </a>
+              <a href="#" aria-label="Instagram" class="social-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+              </a>
+              <a href="#" aria-label="Google" class="social-link">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+              </a>
+              <a href="#" aria-label="Yelp" class="social-link">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.624 0 11.99-5.367 11.99-12.013C24.007 5.367 18.641.001 12.017.001z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#services">AC Installation</a></li>
+              <li><a href="#services">Heating Services</a></li>
+              <li><a href="#services">AC &amp; Heat Repair</a></li>
+              <li><a href="#services">Maintenance Plans</a></li>
+              <li><a href="#services">Emergency Service</a></li>
+              <li><a href="#services">Indoor Air Quality</a></li>
+              <li><a href="#services">Commercial HVAC</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#why-us">Why Choose Us</a></li>
+              <li><a href="#reviews">Reviews</a></li>
+              <li><a href="#service-area">Service Area</a></li>
+              <li><a href="#contact">Careers</a></li>
+              <li><a href="#contact">Blog</a></li>
+              <li><a href="#contact">Financing</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul class="footer-contact-list">
+              <li><a href="tel:+18005551234">(800) 555-1234</a></li>
+              <li><a href="mailto:service@airelitehvac.com">service@airelitehvac.com</a></li>
+              <li>Mon – Sat: 7am – 8pm</li>
+              <li>Emergency: 24/7</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary" style="margin-top:1.5rem;font-size:.9rem;padding:.75rem 1.5rem;">Get Free Estimate</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2024 AirElite HVAC. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Sitemap</a></p>
+        <p>Licensed Contractor #TX-HVAC-2009-4521 | EPA 608 Certified | NATE Certified</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+
+<script>
+/* ============================================================
+   AirElite HVAC — Clean JS (no SmoothScroll, zero-error build)
+   ============================================================ */
+(function(){
+'use strict';
+
+/* ---------- Utility ---------- */
+const $ = (sel, ctx) => (ctx||document).querySelector(sel);
+const $$ = (sel, ctx) => [...(ctx||document).querySelectorAll(sel)];
+const raf = requestAnimationFrame;
+
+/* ============================================================
+   LOADER
+   ============================================================ */
+(function initLoader(){
+  const fill = $('#loaderFill');
+  const pct  = $('#loaderPct');
+  const ldr  = $('#loader');
+  if(!ldr) return;
+
+  let p = 0;
+  const interval = setInterval(() => {
+    p += Math.random() * 18;
+    if(p > 95) p = 95;
+    if(fill) fill.style.width = p + '%';
+    if(pct)  pct.textContent  = Math.round(p) + '%';
+  }, 120);
+
+  window.addEventListener('load', () => {
+    clearInterval(interval);
+    if(fill) fill.style.width = '100%';
+    if(pct)  pct.textContent  = '100%';
+    setTimeout(() => {
+      if(ldr) {
+        ldr.style.opacity = '0';
+        ldr.style.pointerEvents = 'none';
+        setTimeout(() => { ldr.style.display = 'none'; }, 600);
+      }
+    }, 400);
+  });
+})();
+
+/* ============================================================
+   CURSOR
+   ============================================================ */
+(function initCursor(){
+  const dot  = $('#cursorDot');
+  const ring = $('#cursorRing');
+  if(!dot || !ring) return;
+  if(window.matchMedia('(hover:none)').matches) return; // touch device
+
+  let mx=0, my=0, rx=0, ry=0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate(${mx}px,${my}px)`;
+  });
+
+  (function animRing(){
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx}px,${ry}px)`;
+    raf(animRing);
+  })();
+
+  // Expand cursor on interactive elements
+  document.addEventListener('mouseover', e => {
+    if(e.target.closest('a,button,.service-card,.review-card')) {
+      dot.classList.add('expanded');
+      ring.classList.add('expanded');
+    }
+  });
+  document.addEventListener('mouseout', e => {
+    if(e.target.closest('a,button,.service-card,.review-card')) {
+      dot.classList.remove('expanded');
+      ring.classList.remove('expanded');
+    }
+  });
+})();
+
+/* ============================================================
+   NAVBAR — scroll shrink + mobile menu
+   ============================================================ */
+(function initNavbar(){
+  const nav  = $('#navbar');
+  const ham  = $('#hamburger');
+  const links = $('#navLinks');
+  if(!nav) return;
+
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 60) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  }, {passive: true});
+
+  if(ham && links) {
+    ham.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      ham.classList.toggle('active', open);
+      ham.setAttribute('aria-expanded', open);
+    });
+    // Close on link click
+    $$('a', links).forEach(a => {
+      a.addEventListener('click', () => {
+        links.classList.remove('open');
+        ham.classList.remove('active');
+        ham.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+})();
+
+/* ============================================================
+   BACK TO TOP
+   ============================================================ */
+(function initBackTop(){
+  const btn = $('#backTop');
+  if(!btn) return;
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 400);
+  }, {passive: true});
+  btn.addEventListener('click', () => {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+})();
+
+/* ============================================================
+   SMOOTH ANCHOR SCROLL (native scrollIntoView — no parsing)
+   ============================================================ */
+(function initAnchors(){
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if(!a) return;
+    const id = a.getAttribute('href').replace('#', '');
+    if(!id) return;
+    const target = document.getElementById(id);
+    if(target) {
+      e.preventDefault();
+      target.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+  });
+})();
+
+/* ============================================================
+   SCROLL REVEAL (IntersectionObserver)
+   ============================================================ */
+(function initReveal(){
+  const els = $$('.reveal');
+  if(!els.length) return;
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+
+  els.forEach(el => io.observe(el));
+})();
+
+/* ============================================================
+   STAT COUNTER (per-element observer + data-counted guard)
+   ============================================================ */
+(function initStats(){
+  const stats = $$('.stat-card[data-count]');
+  if(!stats.length) return;
+
+  function animCount(el, target, suffix) {
+    if(el.dataset.counted === 'true') return;
+    el.dataset.counted = 'true';
+    const numEl = el.querySelector('.stat-number');
+    if(!numEl) return;
+    const dur  = 1800;
+    const step = 16;
+    const steps = dur / step;
+    let cur = 0;
+    const inc = target / steps;
+    const timer = setInterval(() => {
+      cur += inc;
+      if(cur >= target) {
+        cur = target;
+        clearInterval(timer);
+      }
+      numEl.textContent = Math.round(cur).toLocaleString() + (suffix || '');
+    }, step);
+  }
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.count, 10);
+        const suffix = el.dataset.suffix || '';
+        animCount(el, target, suffix);
+        io.unobserve(el);
+      }
+    });
+  }, {threshold: 0.4});
+
+  stats.forEach(el => io.observe(el));
+})();
+
+/* ============================================================
+   3D CARD TILT
+   ============================================================ */
+(function initTilt(){
+  $$('.tilt-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top  + r.height / 2;
+      const dx = (e.clientX - cx) / (r.width  / 2);
+      const dy = (e.clientY - cy) / (r.height / 2);
+      card.style.transform = `perspective(900px) rotateY(${dx*10}deg) rotateX(${-dy*10}deg) scale3d(1.03,1.03,1.03)`;
+      const glow = card.querySelector('.card-glow');
+      if(glow) {
+        glow.style.background = `radial-gradient(circle at ${(dx+1)*50}% ${(dy+1)*50}%, rgba(0,229,255,0.18), transparent 60%)`;
+      }
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+      const glow = card.querySelector('.card-glow');
+      if(glow) glow.style.background = '';
+    });
+  });
+})();
+
+/* ============================================================
+   MAGNETIC BUTTONS
+   ============================================================ */
+(function initMagnetic(){
+  $$('.magnetic').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      const r  = btn.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width  / 2);
+      const dy = e.clientY - (r.top  + r.height / 2);
+      btn.style.transform = `translate(${dx*0.28}px,${dy*0.28}px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
+})();
+
+/* ============================================================
+   CONTACT FORM
+   ============================================================ */
+(function initForm(){
+  const form    = $('#contactForm');
+  const success = $('#formSuccess');
+  const submitBtn = $('#submitBtn');
+  if(!form) return;
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let valid = true;
+
+    $$('[required]', form).forEach(field => {
+      const wrap = field.closest('.form-group');
+      if(!field.value.trim()) {
+        valid = false;
+        if(wrap) wrap.classList.add('error');
+      } else {
+        if(wrap) wrap.classList.remove('error');
+      }
+    });
+
+    if(!valid) return;
+
+    // Fake submit — replace with real fetch() to backend
+    if(submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+    }
+    setTimeout(() => {
+      form.style.display = 'none';
+      if(success) success.classList.add('visible');
+    }, 1200);
+  });
+
+  // Clear error on input
+  $$('[required]', form).forEach(field => {
+    field.addEventListener('input', () => {
+      const wrap = field.closest('.form-group');
+      if(wrap) wrap.classList.remove('error');
+    });
+  });
+})();
+
+/* ============================================================
+   HERO WEBGL SHADER BACKGROUND
+   ============================================================ */
+(function initHeroShader(){
+  const canvas = $('#heroCanvas');
+  if(!canvas) return;
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if(!gl) return;
+
+  function resize(){
+    canvas.width  = canvas.offsetWidth  || window.innerWidth;
+    canvas.height = canvas.offsetHeight || window.innerHeight;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  resize();
+  window.addEventListener('resize', resize, {passive:true});
+
+  const vsSource = `
+    attribute vec2 a_pos;
+    void main(){ gl_Position = vec4(a_pos,0,1); }
+  `;
+  const fsSource = `
+    precision mediump float;
+    uniform vec2  u_res;
+    uniform float u_time;
+    uniform vec2  u_mouse;
+
+    float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+    float noise(vec2 p){
+      vec2 i=floor(p), f=fract(p);
+      vec2 u=f*f*(3.0-2.0*f);
+      return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),
+                 mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);
+    }
+    float fbm(vec2 p){
+      float v=0.0, a=0.5;
+      mat2 m=mat2(1.6,1.2,-1.2,1.6);
+      for(int i=0;i<5;i++){ v+=a*noise(p); p=m*p; a*=0.5; }
+      return v;
+    }
+    void main(){
+      vec2 uv = gl_FragCoord.xy / u_res;
+      uv.y = 1.0 - uv.y;
+      vec2 mu = u_mouse / u_res;
+      vec2 p  = uv * 2.5 + u_time * 0.04 + mu * 0.3;
+      float f = fbm(p + fbm(p + fbm(p)));
+      vec3 c1 = vec3(0.02, 0.04, 0.12);
+      vec3 c2 = vec3(0.00, 0.30, 0.80);
+      vec3 c3 = vec3(0.00, 0.85, 0.95);
+      vec3 col = mix(c1, mix(c2, c3, f), f * 0.8);
+      // grid lines
+      vec2 gv = fract(uv * 24.0);
+      float grid = max(step(0.97, gv.x), step(0.97, gv.y));
+      col += grid * 0.04 * vec3(0.1, 0.5, 1.0);
+      // vignette
+      float vig = 1.0 - smoothstep(0.3, 1.2, length(uv - 0.5) * 1.6);
+      col *= vig;
+      // horizon glow
+      float glow = exp(-abs(uv.y - 0.55) * 12.0) * 0.3;
+      col += glow * vec3(0.0, 0.6, 1.0);
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `;
+
+  function compile(type, src){
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh, gl.COMPILE_STATUS)){
+      console.warn('Shader compile error:', gl.getShaderInfoLog(sh));
+      gl.deleteShader(sh);
+      return null;
+    }
+    return sh;
+  }
+
+  const vs = compile(gl.VERTEX_SHADER,   vsSource);
+  const fs = compile(gl.FRAGMENT_SHADER, fsSource);
+  if(!vs || !fs) return;
+
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog, gl.LINK_STATUS)){
+    console.warn('Hero shader link error:', gl.getProgramInfoLog(prog));
+    return;
+  }
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
+
+  const aPos = gl.getAttribLocation(prog, 'a_pos');
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+  const uRes   = gl.getUniformLocation(prog, 'u_res');
+  const uTime  = gl.getUniformLocation(prog, 'u_time');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  let mx = 0, my = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; }, {passive:true});
+
+  let t0 = performance.now();
+  function renderHero(){
+    const t = (performance.now() - t0) * 0.001;
+    gl.uniform2f(uRes,   canvas.width, canvas.height);
+    gl.uniform1f(uTime,  t);
+    gl.uniform2f(uMouse, mx, my);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    raf(renderHero);
+  }
+  renderHero();
+})();
+
+/* ============================================================
+   CTA WEBGL SHADER BACKGROUND
+   ============================================================ */
+(function initCtaShader(){
+  const canvas = $('#ctaCanvas');
+  if(!canvas) return;
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if(!gl) return;
+
+  function resize(){
+    canvas.width  = canvas.offsetWidth  || 1200;
+    canvas.height = canvas.offsetHeight || 500;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  resize();
+  window.addEventListener('resize', resize, {passive:true});
+
+  const vsSource = `attribute vec2 a_pos; void main(){ gl_Position = vec4(a_pos,0,1); }`;
+  const fsSource = `
+    precision mediump float;
+    uniform vec2  u_res;
+    uniform float u_time;
+    float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+    float noise(vec2 p){
+      vec2 i=floor(p), f=fract(p), u=f*f*(3.0-2.0*f);
+      return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);
+    }
+    float fbm(vec2 p){
+      float v=0.0,a=0.5; mat2 m=mat2(1.6,1.2,-1.2,1.6);
+      for(int i=0;i<5;i++){v+=a*noise(p);p=m*p;a*=0.5;} return v;
+    }
+    void main(){
+      vec2 uv=gl_FragCoord.xy/u_res;
+      uv.y=1.0-uv.y;
+      vec2 p=uv*2.0+u_time*0.05;
+      float f=fbm(p+fbm(p));
+      vec3 a=vec3(0.01,0.05,0.25), b=vec3(0.0,0.20,0.75), c=vec3(1.0,0.42,0.21);
+      vec3 col=mix(a,mix(b,c,f*0.4),f);
+      float vig=1.0-smoothstep(0.2,1.4,length(uv-0.5)*1.8);
+      col*=vig;
+      gl_FragColor=vec4(col,1.0);
+    }
+  `;
+
+  function compile(type, src){
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh, gl.COMPILE_STATUS)){ gl.deleteShader(sh); return null; }
+    return sh;
+  }
+  const vs = compile(gl.VERTEX_SHADER, vsSource);
+  const fs = compile(gl.FRAGMENT_SHADER, fsSource);
+  if(!vs || !fs) return;
+
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
+
+  const aPos = gl.getAttribLocation(prog, 'a_pos');
+  gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos,2,gl.FLOAT,false,0,0);
+
+  const uRes  = gl.getUniformLocation(prog, 'u_res');
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  let t0 = performance.now();
+
+  function renderCta(){
+    const t = (performance.now()-t0)*0.001;
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uTime, t);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    raf(renderCta);
+  }
+  renderCta();
+})();
+
+/* ============================================================
+   THREE.JS — 3D HVAC HOUSE MODEL
+   ============================================================ */
+(function initThree(){
+  if(typeof THREE === 'undefined') return;
+  const container = $('#threeCanvas');
+  if(!container) return;
+
+  /* Renderer */
+  const W = container.offsetWidth  || 520;
+  const H = container.offsetHeight || 520;
+  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setSize(W, H);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type    = THREE.PCFSoftShadowMap;
+  renderer.toneMapping       = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.2;
+  container.appendChild(renderer.domElement);
+
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, W/H, 0.1, 200);
+  camera.position.set(10, 7, 14);
+  camera.lookAt(0, 2, 0);
+
+  /* Lights */
+  scene.add(new THREE.AmbientLight(0x223344, 0.8));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+  sun.position.set(12, 18, 10);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.camera.near = 1;
+  sun.shadow.camera.far  = 80;
+  sun.shadow.camera.left = -15;
+  sun.shadow.camera.right = 15;
+  sun.shadow.camera.top   = 15;
+  sun.shadow.camera.bottom = -15;
+  scene.add(sun);
+  scene.add(new THREE.PointLight(0x00E5FF, 3, 14, 2));
+
+  /* Materials */
+  const M = {
+    wall:  new THREE.MeshStandardMaterial({color:0x1a2744, roughness:.6, metalness:.1}),
+    roof:  new THREE.MeshStandardMaterial({color:0x0d1a33, roughness:.7, metalness:.15}),
+    win:   new THREE.MeshStandardMaterial({color:0x00E5FF, emissive:0x00E5FF, emissiveIntensity:.9, roughness:.1, metalness:.8}),
+    door:  new THREE.MeshStandardMaterial({color:0x0552F0, roughness:.5, metalness:.3}),
+    ac:    new THREE.MeshStandardMaterial({color:0x8899aa, roughness:.4, metalness:.8}),
+    fan:   new THREE.MeshStandardMaterial({color:0xccddee, roughness:.3, metalness:.9}),
+    floor: new THREE.MeshStandardMaterial({color:0x0a1020, roughness:.9, metalness:.0}),
+    ring:  new THREE.MeshStandardMaterial({color:0x00E5FF, emissive:0x00E5FF, emissiveIntensity:.4, wireframe:true}),
+    hex:   new THREE.MeshStandardMaterial({color:0x0552F0, emissive:0x0552F0, emissiveIntensity:.25, roughness:.3, metalness:.7, transparent:true, opacity:.8}),
+    part:  new THREE.PointsMaterial({color:0x00E5FF, size:.18, transparent:true, opacity:.85}),
+  };
+
+  /* Ground */
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(30,30), M.floor);
+  ground.rotation.x = -Math.PI/2;
+  ground.position.y = -0.05;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  /* House Group */
+  const house = new THREE.Group();
+  scene.add(house);
+
+  // Body
+  const body = new THREE.Mesh(new THREE.BoxGeometry(5,3.8,5), M.wall);
+  body.position.y = 1.9; body.castShadow = true; body.receiveShadow = true;
+  house.add(body);
+
+  // Roof
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(4,2.4,4), M.roof);
+  roof.position.y = 4.9; roof.rotation.y = Math.PI/4;
+  roof.castShadow = true;
+  house.add(roof);
+
+  // Windows (4 panes)
+  const winPositions = [
+    [-1.2, 2.6, 2.53], [1.2, 2.6, 2.53],
+    [-1.5, 2.6, -2.53], [1.5, 2.6, -2.53],
+  ];
+  winPositions.forEach(([x,y,z]) => {
+    const wm = new THREE.Mesh(new THREE.BoxGeometry(.9,.9,.06), M.win);
+    wm.position.set(x,y,z);
+    wm.castShadow = false;
+    house.add(wm);
+    // Window glow
+    const pl = new THREE.PointLight(0x00E5FF, 1.2, 3.5, 2);
+    pl.position.set(x, y, z + (z>0?.4:-.4));
+    house.add(pl);
+  });
+
+  // Door
+  const door = new THREE.Mesh(new THREE.BoxGeometry(1,1.8,.06), M.door);
+  door.position.set(0, .9, 2.54);
+  house.add(door);
+
+  // AC Unit on side wall
+  const acUnit = new THREE.Group();
+  const acBox  = new THREE.Mesh(new THREE.BoxGeometry(1.8,1.2,.9), M.ac);
+  acBox.castShadow = true;
+  acUnit.add(acBox);
+  const acGrill = new THREE.Mesh(new THREE.BoxGeometry(1.6,1.0,.12), M.win);
+  acGrill.position.z = .51;
+  acUnit.add(acGrill);
+
+  // Fan blades
+  const fanGrp = new THREE.Group();
+  acUnit.add(fanGrp);
+  fanGrp.position.set(0,0,.56);
+  for(let i=0;i<4;i++){
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(.65,.14,.04), M.fan);
+    blade.rotation.z = i * (Math.PI/2);
+    blade.position.set(
+      Math.cos(i*Math.PI/2)*.3,
+      Math.sin(i*Math.PI/2)*.3, 0
+    );
+    fanGrp.add(blade);
+  }
+  const fanHub = new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.06,12), M.fan);
+  fanHub.rotation.x = Math.PI/2;
+  fanGrp.add(fanHub);
+
+  acUnit.position.set(-2.8, 1.4, 1.5);
+  acUnit.rotation.y = Math.PI/2;
+  house.userData.fanGrp = fanGrp;
+  scene.add(acUnit);
+
+  /* Air Particle System */
+  const partCount = 400;
+  const partPos   = new Float32Array(partCount * 3);
+  const partVel   = [];
+  function resetParticle(i){
+    partPos[i*3  ] = (Math.random()-.5) * 3 - 2.8;
+    partPos[i*3+1] = Math.random() * 2 + .5;
+    partPos[i*3+2] = Math.random() * 2 + 1;
+    partVel[i]     = {vx:(Math.random()-.5)*.02, vy:-.01-Math.random()*.015, vz:0};
+  }
+  for(let i=0;i<partCount;i++) resetParticle(i);
+  const partGeo = new THREE.BufferGeometry();
+  partGeo.setAttribute('position', new THREE.BufferAttribute(partPos, 3));
+  const particles = new THREE.Points(partGeo, M.part);
+  scene.add(particles);
+
+  /* Orbit rings */
+  [3.5, 4.8, 6.2].forEach((r,i) => {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r,.015,6,64), M.ring);
+    ring.rotation.x = Math.PI/2 + i*.2;
+    ring.position.y = 2.2;
+    ring.userData.speed = .004 + i*.003;
+    scene.add(ring);
+  });
+
+  /* Floating hexagons */
+  const hexGeo = new THREE.CylinderGeometry(.22,.22,.05,6);
+  const hexes  = [];
+  for(let i=0;i<8;i++){
+    const h = new THREE.Mesh(hexGeo, M.hex);
+    const angle = (i/8) * Math.PI*2;
+    h.position.set(Math.cos(angle)*7, Math.random()*4+.5, Math.sin(angle)*7);
+    h.userData.phase = Math.random()*Math.PI*2;
+    h.userData.speed = .4 + Math.random()*.4;
+    scene.add(h);
+    hexes.push(h);
+  }
+
+  /* Mouse drag */
+  let isDragging = false, prevX = 0, prevY = 0, rotY = 0, rotX = 0;
+  renderer.domElement.addEventListener('mousedown', e => { isDragging = true; prevX = e.clientX; prevY = e.clientY; });
+  document.addEventListener('mousemove', e => {
+    if(!isDragging) return;
+    rotY += (e.clientX - prevX) * .01;
+    rotX += (e.clientY - prevY) * .005;
+    rotX  = Math.max(-.4, Math.min(.4, rotX));
+    prevX = e.clientX; prevY = e.clientY;
+  });
+  document.addEventListener('mouseup', () => { isDragging = false; });
+
+  /* Touch drag */
+  renderer.domElement.addEventListener('touchstart', e => {
+    if(e.touches.length === 1){ isDragging = true; prevX = e.touches[0].clientX; prevY = e.touches[0].clientY; }
+  }, {passive:true});
+  renderer.domElement.addEventListener('touchmove', e => {
+    if(!isDragging || e.touches.length !== 1) return;
+    rotY += (e.touches[0].clientX - prevX) * .01;
+    prevX = e.touches[0].clientX; prevY = e.touches[0].clientY;
+  }, {passive:true});
+  renderer.domElement.addEventListener('touchend', () => { isDragging = false; });
+
+  /* Resize */
+  window.addEventListener('resize', () => {
+    const nW = container.offsetWidth  || 520;
+    const nH = container.offsetHeight || 520;
+    camera.aspect = nW / nH;
+    camera.updateProjectionMatrix();
+    renderer.setSize(nW, nH);
+  }, {passive:true});
+
+  /* Animate */
+  let frame = 0;
+  function animateThree(){
+    raf(animateThree);
+    frame++;
+
+    // Auto-rotate unless dragging
+    if(!isDragging) rotY += .004;
+    house.rotation.y  = rotY;
+    house.rotation.x  = rotX;
+    acUnit.rotation.y = Math.PI/2; // keep AC facing right
+
+    // Fan spin
+    if(house.userData.fanGrp) house.userData.fanGrp.rotation.z += .12;
+
+    // Particles
+    for(let i=0; i<partCount; i++){
+      partPos[i*3  ] += partVel[i].vx;
+      partPos[i*3+1] += partVel[i].vy;
+      partPos[i*3+2] += partVel[i].vz;
+      if(partPos[i*3+1] < -.1) resetParticle(i);
+    }
+    partGeo.attributes.position.needsUpdate = true;
+
+    // Orbit rings
+    scene.children.forEach(obj => {
+      if(obj.isMesh && obj.geometry && obj.geometry.type === 'TorusGeometry' && obj.userData.speed){
+        obj.rotation.z += obj.userData.speed;
+      }
+    });
+
+    // Hexagons float
+    hexes.forEach(h => {
+      h.position.y = Math.sin(frame*.01 * h.userData.speed + h.userData.phase) * 1.5 + 2;
+      h.rotation.y += .008;
+    });
+
+    // Gentle house hover bob
+    house.position.y = Math.sin(frame*.012) * .08;
+
+    renderer.render(scene, camera);
+  }
+  animateThree();
+})();
+
+/* ============================================================
+   LOGO INJECTION — base64 logos embedded at build time
+   ============================================================ */
+(function injectLogos(){
+  const navImg    = $('#navLogo');
+  const footerImg = $('#footerLogo');
+  // Logos are set via data attributes written inline in the HTML
+  // (see data-src on the img tags — set during template build)
+  // Fallback: inline SVG text logo if images fail to load
+  function fallback(el, text){
+    if(!el) return;
+    el.onerror = () => {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('viewBox','0 0 180 44');
+      svg.setAttribute('width','180'); svg.setAttribute('height','44');
+      svg.innerHTML = `<text x="8" y="30" font-size="22" font-weight="700" font-family="Inter,sans-serif" fill="${text}">${'AirElite HVAC'}</text>`;
+      el.replaceWith(svg);
+    };
+  }
+  fallback(navImg,    '#0552F0');
+  fallback(footerImg, '#ffffff');
+})();
+
+/* ============================================================
+   GSAP SCROLL ANIMATIONS (if GSAP available)
+   ============================================================ */
+(function initGSAP(){
+  if(typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Hero elements stagger
+  gsap.from('.hero-badge', {opacity:0, y:30, duration:.8, delay:.2});
+  gsap.from('.title-line', {opacity:0, y:50, stagger:.15, duration:1, delay:.4, ease:'power3.out'});
+  gsap.from('.hero-subtitle', {opacity:0, y:30, duration:.8, delay:.9});
+  gsap.from('.hero-actions',  {opacity:0, y:30, duration:.8, delay:1.1});
+  gsap.from('.hero-trust',    {opacity:0, y:20, duration:.8, delay:1.3});
+
+  // Stat cards
+  gsap.from('.stat-card', {
+    opacity:0, y:60, stagger:.12, duration:.8, ease:'power2.out',
+    scrollTrigger:{trigger:'.stats-section', start:'top 80%'}
+  });
+
+  // Service cards
+  gsap.from('.service-card', {
+    opacity:0, y:80, stagger:.1, duration:.8, ease:'power2.out',
+    scrollTrigger:{trigger:'.services-grid', start:'top 80%'}
+  });
+
+  // Why features
+  gsap.from('.why-feature', {
+    opacity:0, x:40, stagger:.15, duration:.7,
+    scrollTrigger:{trigger:'.why-features', start:'top 80%'}
+  });
+
+  // How steps
+  gsap.from('.how-step', {
+    opacity:0, y:50, stagger:.15, duration:.8,
+    scrollTrigger:{trigger:'.how-steps', start:'top 80%'}
+  });
+})();
+
+})(); // end IIFE
+</script>
+
+</body>
+</html>
